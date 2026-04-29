@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#ffecf7">
+  <meta name="description" content="PuniSignalは、匿名SNSではなく“推し理由”だけで広がる、無料のぷにぷに意思決定ボード。友達・ファン・顧客からポジティブな証拠を集めて、Xで拡散できるカードを作れます。">
+  <meta property="og:title" content="PuniSignal｜推し理由だけで伸びるバイラル証拠ボード">
+  <meta property="og:description" content="30秒で“みんなが推す理由”をぷにぷに可視化。匿名悪口ゼロ、ログイン不要、完全無料。">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>PuniSignal — 推し理由だけで伸びる証拠ボード</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <noscript><div class="noscript">JavaScriptを有効にすると、ぷにぷに診断カードを作成できます。</div></noscript>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <header class="topbar" aria-label="サイトヘッダー">
+    <a class="brand" href="./" aria-label="PuniSignal home"><span class="logo">PS</span><span>PuniSignal</span></a>
+    <nav class="nav" aria-label="主要ナビゲーション">
+      <a href="#how">仕組み</a><a href="#moat">勝ち筋</a><a href="#analytics">分析</a><a href="#create" class="nav-cta">作る</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">匿名SNSの毒性を捨てた、ポジティブ証拠ネットワーク</p>
+        <h1>“推される理由”を<br><span>ぷにぷにカード</span>にして拡散。</h1>
+        <p class="lead">PuniSignalは、誰か・商品・作品・企画の「好きな理由」だけを投票で集め、Xに貼りたくなる証拠カードへ変換する無料サービスです。ログイン不要。広告・課金・APIなしでGitHub Pagesだけで動きます。</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#create">30秒でカード作成</a>
+          <button class="button ghost" id="demoBtn" type="button">デモを体験</button>
+        </div>
+        <div class="trust-row" aria-label="安全性と特徴">
+          <span>悪口入力ブロック</span><span>端末内保存</span><span>CSP設定済み</span><span>分析は匿名集計</span>
+        </div>
+      </div>
+      <aside class="phone-card" aria-label="生成カードのプレビュー">
+        <div class="card-glow"></div>
+        <div class="share-card" id="previewCard">
+          <div class="card-head"><span class="pill">LIVE SIGNAL</span><span id="previewScore">92</span></div>
+          <h2 id="previewTitle">深夜に見つけたくなる喫茶店</h2>
+          <p id="previewHook">理由が言語化されるほど、行きたくなる。</p>
+          <div class="meter"><span style="width:92%"></span></div>
+          <div class="chips" id="previewChips"><span>空気感</span><span>余白</span><span>秘密基地</span></div>
+          <p class="quote" id="previewQuote">“ここを知ってる自分がちょっと好きになる”</p>
+          <canvas id="signalCanvas" width="280" height="120" aria-label="ぷにぷに信号グラフ"></canvas>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel creator" id="create">
+      <div class="section-title">
+        <p class="eyebrow">CREATE</p><h2>バズる証拠カードを作る</h2><p>入力はポジティブ表現だけ。ネガティブ語を検知したら、離脱させずに言い換え候補を出します。</p>
+      </div>
+      <form id="signalForm" autocomplete="off">
+        <label>推したい対象名<input id="targetName" maxlength="42" placeholder="例：雨の日だけ開く本屋" required></label>
+        <label>一言フック<input id="hookText" maxlength="80" placeholder="例：知ってる人だけ得する場所" required></label>
+        <label>集めたい推し理由（カンマ区切り）<input id="reasonTags" maxlength="120" placeholder="世界観, 便利, 癒し, 余白, 教えたくない" required></label>
+        <label>代表コメント<textarea id="quoteText" maxlength="120" placeholder="例：誰かに教えたいのに、少し隠したくなる感じが最高。" required></textarea></label>
+        <div class="form-grid">
+          <label>熱量スコア<input id="heatScore" type="range" min="40" max="100" value="88"></label>
+          <label>カード色<select id="themePick"><option value="sakura">さくら餅</option><option value="soda">ソーダグミ</option><option value="mango">マンゴープリン</option><option value="night">夜ぷに</option></select></label>
+        </div>
+        <p class="guard" id="guardMsg" role="status">安全ガード：個人情報・攻撃語・URLスパムを端末内でチェックします。</p>
+        <div class="form-actions">
+          <button class="button primary" type="submit">カード生成</button>
+          <button class="button ghost" id="copyBtn" type="button">共有文をコピー</button>
+          <button class="button ghost" id="shareBtn" type="button">共有</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="grid-two" id="how">
+      <article class="panel"><p class="eyebrow">PRODUCT</p><h2>なぜ拡散される？</h2><ul class="checklist"><li>投稿者は「自分/作品/店の推される理由」を可視化できる。</li><li>見る人は1タップで理由タグを真似して投稿し、自分版を作れる。</li><li>ポジティブ限定なので企業・クリエイター・店舗が使いやすい。</li><li>各カードに“作成導線”が残り、ユーザーが増えるほどテンプレが増える。</li></ul></article>
+      <article class="panel"><p class="eyebrow">MONETIZE</p><h2>収益化ロードマップ</h2><ol class="steps"><li>無料カードでSNS流入を作る。</li><li>月額：ブランド用テーマ、QR、CSV、独自OG画像。</li><li>成果報酬：店舗/イベント向け来店クーポン。</li><li>B2B：採用広報・新商品調査のポジティブVOC分析。</li></ol></article>
+    </section>
+
+    <section class="panel" id="moat">
+      <div class="section-title"><p class="eyebrow">COMPETITION & MOAT</p><h2>競合分析と勝てる川</h2></div>
+      <div class="table-wrap"><table><thead><tr><th>領域</th><th>代表例</th><th>弱点</th><th>PuniSignalの差別化</th></tr></thead><tbody><tr><td>匿名質問</td><td>NGL / Sendit</td><td>毒性・課金不信・未成年リスク</td><td>匿名DMではなくポジティブ証拠カード。悪口の余地を削る。</td></tr><tr><td>投票SNS</td><td>Gas系</td><td>友人グラフ依存、学生色が強い</td><td>店・作品・個人ブランド・採用など非学生市場へ横展開。</td></tr><tr><td>フォーム</td><td>Typeform等</td><td>回答体験が事務的で拡散しにくい</td><td>回答結果そのものがSNS投稿素材になる。</td></tr><tr><td>レビュー</td><td>Google Maps等</td><td>評価が重く、批判も混ざる</td><td>軽くてポジティブ、推し理由だけを瞬時に言語化。</td></tr></tbody></table></div>
+    </section>
+
+    <section class="grid-three" id="analytics">
+      <article class="mini"><strong id="metricCards">0</strong><span>作成カード（端末内）</span></article>
+      <article class="mini"><strong id="metricShares">0</strong><span>共有クリック</span></article>
+      <article class="mini"><strong id="metricGuard">0</strong><span>安全ガード発動</span></article>
+    </section>
+
+    <section class="panel pdca">
+      <p class="eyebrow">PDCA</p><h2>公開後に回す改善ループ</h2><div class="pdca-grid"><div><b>Plan</b><p>初期KPI：カード生成率40%、共有率18%、再訪率15%。</p></div><div><b>Do</b><p>X向け文面、カードテーマ、CTA位置をA/Bで切替。</p></div><div><b>Check</b><p>端末内イベントで離脱箇所とガード発動語を匿名集計。</p></div><div><b>Act</b><p>上位タグをテンプレ化し、有料テーマ候補に反映。</p></div></div>
+    </section>
+  </main>
+  <footer><p>© <span id="year"></span> PuniSignal. Built for safe viral loops.</p><button id="resetAnalytics" type="button">ローカル分析をリセット</button></footer>
+  <script src="app.js"></script>
+</body>
+</html>
